@@ -1,71 +1,37 @@
-# yamlform README
+# yamlform
 
-This is the README for your extension "yamlform". After writing up a brief description, we recommend including the following sections.
+YAMLファイルをフォーム（テーブル）形式で編集するためのVS Code拡張機能です。
 
-## Features
+## 特徴
+- YAMLファイルをWebviewのテーブルエディタで開きます。
+- データの編集、行の追加、変更の保存をサポートします。
+- 既存のデータに基づいてカラムを自動的に検出します。
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+## 使い方
+1. YAMLファイルを開きます。
+2. コマンドパレット (`Ctrl+Shift+P` または `Cmd+Shift+P`) から `YAML Form Editor: Open YAML Form Editor` を実行するか、エディタの右上にあるタイトルバーのアイコンをクリックします。
+3. エディタが開いたら、セルの値を編集したり行を追加したりできます。
+4. "Save Changes" ボタンを押すと、変更がYAMLファイルに書き込まれます。
 
-For example if there is an image subfolder under your extension project workspace:
+**注意**: この拡張機能は、データがトップレベルの `data` キーの下にあることを想定しています。
+例:
+```yaml
+data:
+  key1:
+    col1: value1
+    col2: value2
+  key2:
+    col1: value3
+    col2: value4
+```
 
-\!\[feature X\]\(images/feature-x.png\)
+## 要件
+- Visual Studio Code 1.93.0 以上
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## 既知の問題
+- **コメント**: ファイルを保存すると、YAMLファイル内のコメントは削除されます。これは仕様です。
+- **構造**: `data` キーの下にないデータは維持されますが、フォームでは編集できません。フォームで編集した内容は常に `data` キーの下に保存されます。
 
-## Requirements
-
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
-
-## Extension Settings
-
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+## リリースノート
+### 0.0.1
+初期リリース。基本的な編集機能と行の追加機能をサポート。
